@@ -1,95 +1,193 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { projetoAPI } from '../services/api'
 import './Kanban.css'
 
 type Status = 'backlog' | 'todo' | 'doing' | 'done'
 
-interface Tarefa {
+type Etapa = {
+  id: number
+  numero: number
+  nome: string
+}
+
+type Tarefa = {
   id: number
   titulo: string
-  etapa: string
-  responsavel: string
+  descricao?: string
+  etapa: number
   status: Status
-  prazo: string
+  prazo?: string
 }
-
-const INICIAL: Tarefa[] = [
-  { id: 1,  titulo: 'Finalizar análise SWOT',            etapa: 'S7',  responsavel: 'AM', status: 'doing',   prazo: '2025-06-14' },
-  { id: 2,  titulo: 'Análise semiótica logomarca',       etapa: 'S7',  responsavel: 'LL', status: 'doing',   prazo: '2025-06-14' },
-  { id: 3,  titulo: 'Commit versão 3 no GitHub',        etapa: 'S7',  responsavel: 'EV', status: 'todo',    prazo: '2025-06-15' },
-  { id: 4,  titulo: 'Definir objetivos SMART',           etapa: 'S8',  responsavel: 'AM', status: 'todo',    prazo: '2025-06-21' },
-  { id: 5,  titulo: 'Criar gráficos com Pandas',         etapa: 'S8',  responsavel: 'DL', status: 'todo',    prazo: '2025-06-21' },
-  { id: 6,  titulo: 'Montar BSC — perspectivas',         etapa: 'S9',  responsavel: 'LS', status: 'backlog', prazo: '2025-06-28' },
-  { id: 7,  titulo: 'Elaborar tabela 5W2H',              etapa: 'S10', responsavel: 'AM', status: 'backlog', prazo: '2025-07-05' },
-  { id: 8,  titulo: 'Pesquisa ambiente externo',         etapa: 'S5',  responsavel: 'DL', status: 'done',    prazo: '2025-05-31' },
-  { id: 9,  titulo: 'Organograma Cacau Show',            etapa: 'S4',  responsavel: 'LL', status: 'done',    prazo: '2025-05-24' },
-  { id: 10, titulo: 'Configurar repositório GitHub',     etapa: 'S3',  responsavel: 'EV', status: 'done',    prazo: '2025-05-17' },
-]
 
 const COLUNAS: { status: Status; label: string; cor: string }[] = [
-  { status: 'backlog', label: 'Backlog',     cor: 'gray'   },
-  { status: 'todo',    label: 'A Fazer',     cor: 'gold'   },
-  { status: 'doing',   label: 'Fazendo',     cor: 'maroon' },
-  { status: 'done',    label: 'Concluído',   cor: 'green'  },
+  { status: 'backlog', label: 'Backlog', cor: 'gray' },
+  { status: 'todo', label: 'A Fazer', cor: 'gold' },
+  { status: 'doing', label: 'Fazendo', cor: 'maroon' },
+  { status: 'done', label: 'Concluido', cor: 'green' },
 ]
 
-const AVATARES: Record<string, string> = {
-  AM: '#6B1A2B', DL: '#854F0B', EV: '#185FA5', LS: '#3B6D11', LL: '#693565',
-}
+const ETAPAS_BOOTSTRAP = [
+  { numero: 1, nome: 'Formacao do grupo e empresa', semana: 1, status: 'done' as const },
+  { numero: 2, nome: 'Selecao da empresa e escopo', semana: 2, status: 'done' as const },
+  { numero: 3, nome: 'Infraestrutura (GitHub/Kanban)', semana: 3, status: 'done' as const },
+  { numero: 4, nome: 'Pesquisa - Ambiente Interno', semana: 4, status: 'done' as const },
+  { numero: 5, nome: 'Pesquisa - Ambiente Externo', semana: 5, status: 'done' as const },
+  { numero: 6, nome: 'Cultura Organizacional', semana: 6, status: 'done' as const },
+  { numero: 7, nome: 'Analise SWOT + Semiotica', semana: 7, status: 'active' as const },
+]
 
 export default function KanbanPage() {
-  const [tarefas, setTarefas] = useState(INICIAL)
-  const [dragId,  setDragId]  = useState<number | null>(null)
+  const [tarefas, setTarefas] = useState<Tarefa[]>([])
+  const [etapas, setEtapas] = useState<Etapa[]>([])
+  const [dragId, setDragId] = useState<number | null>(null)
   const [novoTitulo, setNovoTitulo] = useState('')
-  const [novoResp,   setNovoResp]   = useState('AM')
+  const [novaEtapa, setNovaEtapa] = useState<number | null>(null)
+  const [erro, setErro] = useState<string | null>(null)
 
-  function mover(id: number, destino: Status) {
-    setTarefas(ts => ts.map(t => t.id === id ? { ...t, status: destino } : t))
-  }
+  useEffect(() => {
+    async function loadData() {
+      setErro(null)
+      try {
+        const [etapasRes, tarefasRes] = await Promise.all([projetoAPI.etapas(), projetoAPI.tarefas()])
 
-  function adicionar() {
-    if (!novoTitulo.trim()) return
-    const nova: Tarefa = {
-      id:          Date.now(),
-      titulo:      novoTitulo.trim(),
-      etapa:       'S7',
-      responsavel: novoResp,
-      status:      'todo',
-      prazo:       '',
+        let etapasApi = (etapasRes.data || []).map((e: any) => ({ id: e.id, numero: e.numero, nome: e.nome }))
+
+        if (!etapasApi.length) {
+          const createdEtapas = await Promise.all(ETAPAS_BOOTSTRAP.map((etapa) => projetoAPI.createEtapa(etapa)))
+          etapasApi = createdEtapas.map((r: any) => ({ id: r.data.id, numero: r.data.numero, nome: r.data.nome }))
+        }
+
+        setEtapas(etapasApi)
+        setNovaEtapa(etapasApi[0]?.id ?? null)
+
+        let tarefasApi = (tarefasRes.data || []).map((t: any) => ({
+          id: t.id,
+          titulo: t.titulo,
+          descricao: t.descricao,
+          etapa: t.etapa,
+          status: t.status as Status,
+          prazo: t.prazo,
+        }))
+
+        if (!tarefasApi.length && etapasApi.length) {
+          const etapa7 = etapasApi.find((e: Etapa) => e.numero === 7) ?? etapasApi[0]
+          const createdTasks = await Promise.all([
+            projetoAPI.createTarefa({ titulo: 'Finalizar analise SWOT', etapa: etapa7.id, status: 'doing', descricao: '', prazo: null, responsavel: null }),
+            projetoAPI.createTarefa({ titulo: 'Ajustar itens de semiotica', etapa: etapa7.id, status: 'todo', descricao: '', prazo: null, responsavel: null }),
+            projetoAPI.createTarefa({ titulo: 'Revisar backlog do PI', etapa: etapa7.id, status: 'backlog', descricao: '', prazo: null, responsavel: null }),
+          ])
+
+          tarefasApi = createdTasks.map((r: any) => ({
+            id: r.data.id,
+            titulo: r.data.titulo,
+            descricao: r.data.descricao,
+            etapa: r.data.etapa,
+            status: r.data.status as Status,
+            prazo: r.data.prazo,
+          }))
+        }
+
+        setTarefas(tarefasApi)
+      } catch {
+        setErro('Nao foi possivel carregar o Kanban. Verifique login e dados de etapas/tarefas.')
+      }
     }
-    setTarefas(ts => [...ts, nova])
-    setNovoTitulo('')
+
+    loadData()
+  }, [])
+
+  const etapaById = useMemo(() => {
+    const map = new Map<number, Etapa>()
+    etapas.forEach((e) => map.set(e.id, e))
+    return map
+  }, [etapas])
+
+  async function mover(id: number, destino: Status) {
+    const original = tarefas.find((t) => t.id === id)
+    if (!original || original.status === destino) return
+
+    setTarefas((prev) => prev.map((t) => (t.id === id ? { ...t, status: destino } : t)))
+
+    try {
+      await projetoAPI.updateTarefa(id, { status: destino })
+    } catch {
+      setTarefas((prev) => prev.map((t) => (t.id === id ? { ...t, status: original.status } : t)))
+      setErro('Nao foi possivel mover a tarefa.')
+    }
   }
 
-  function remover(id: number) {
-    setTarefas(ts => ts.filter(t => t.id !== id))
+  async function adicionar() {
+    const titulo = novoTitulo.trim()
+    if (!titulo || !novaEtapa) return
+
+    try {
+      const { data } = await projetoAPI.createTarefa({
+        titulo,
+        etapa: novaEtapa,
+        status: 'todo',
+        descricao: '',
+        prazo: null,
+        responsavel: null,
+      })
+
+      setTarefas((prev) => [
+        ...prev,
+        {
+          id: data.id,
+          titulo: data.titulo,
+          descricao: data.descricao,
+          etapa: data.etapa,
+          status: data.status as Status,
+          prazo: data.prazo,
+        },
+      ])
+      setNovoTitulo('')
+    } catch {
+      setErro('Nao foi possivel adicionar tarefa. Confirme se existem etapas cadastradas.')
+    }
+  }
+
+  async function remover(id: number) {
+    const previous = tarefas
+    setTarefas((prev) => prev.filter((t) => t.id !== id))
+    try {
+      await projetoAPI.deleteTarefa(id)
+    } catch {
+      setTarefas(previous)
+      setErro('Nao foi possivel remover a tarefa.')
+    }
   }
 
   return (
     <>
-      {/* Barra de nova tarefa */}
       <div className="kanban-add card">
         <input
-          placeholder="Nova tarefa…"
+          placeholder="Nova tarefa..."
           value={novoTitulo}
-          onChange={e => setNovoTitulo(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && adicionar()}
+          onChange={(e) => setNovoTitulo(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && adicionar()}
           style={{ flex: 1 }}
         />
-        <select value={novoResp} onChange={e => setNovoResp(e.target.value)}>
-          {Object.keys(AVATARES).map(k => <option key={k}>{k}</option>)}
+        <select value={novaEtapa ?? ''} onChange={(e) => setNovaEtapa(Number(e.target.value))}>
+          {etapas.map((e) => (
+            <option key={e.id} value={e.id}>{`S${e.numero} - ${e.nome}`}</option>
+          ))}
         </select>
-        <button className="btn btn-primary" onClick={adicionar}>+ Adicionar</button>
+        <button className="btn btn-primary" onClick={adicionar}>
+          + Adicionar
+        </button>
       </div>
 
-      {/* Board */}
+      {erro && <div className="membros-error">{erro}</div>}
+
       <div className="kanban-board">
-        {COLUNAS.map(col => {
-          const cards = tarefas.filter(t => t.status === col.status)
+        {COLUNAS.map((col) => {
+          const cards = tarefas.filter((t) => t.status === col.status)
           return (
             <div
               key={col.status}
               className="kanban-col"
-              onDragOver={e => e.preventDefault()}
+              onDragOver={(e) => e.preventDefault()}
               onDrop={() => dragId !== null && mover(dragId, col.status)}
             >
               <div className={`kanban-col-header kanban-col-header--${col.cor}`}>
@@ -98,7 +196,7 @@ export default function KanbanPage() {
               </div>
 
               <div className="kanban-cards">
-                {cards.map(t => (
+                {cards.map((t) => (
                   <div
                     key={t.id}
                     className="kanban-card"
@@ -107,32 +205,30 @@ export default function KanbanPage() {
                     onDragEnd={() => setDragId(null)}
                   >
                     <div className="kanban-card-top">
-                      <span className="kanban-etapa-badge">{t.etapa}</span>
-                      <button
-                        className="kanban-remove"
-                        onClick={() => remover(t.id)}
-                        title="Remover"
-                      >×</button>
+                      <span className="kanban-etapa-badge">
+                        {(() => {
+                          const etapa = etapaById.get(t.etapa)
+                          return etapa ? `S${etapa.numero}` : 'S?'
+                        })()}
+                      </span>
+                      <button className="kanban-remove" onClick={() => remover(t.id)} title="Remover">
+                        �
+                      </button>
                     </div>
+
                     <div className="kanban-card-titulo">{t.titulo}</div>
-                    <div className="kanban-card-bottom">
-                      <div
-                        className="kanban-avatar"
-                        style={{ background: AVATARES[t.responsavel] ?? '#888' }}
-                        title={t.responsavel}
-                      >{t.responsavel}</div>
-                      {t.prazo && (
+
+                    {t.prazo && (
+                      <div className="kanban-card-bottom">
                         <span className="kanban-prazo">
-                          {new Date(t.prazo).toLocaleDateString('pt-BR', { day:'2-digit', month:'short' })}
+                          {new Date(t.prazo).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })}
                         </span>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 ))}
 
-                {cards.length === 0 && (
-                  <div className="kanban-empty">Arraste cards aqui</div>
-                )}
+                {cards.length === 0 && <div className="kanban-empty">Arraste cards aqui</div>}
               </div>
             </div>
           )

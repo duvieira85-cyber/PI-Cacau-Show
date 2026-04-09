@@ -12,6 +12,8 @@ import CronogramaPage from './pages/Cronograma'
 import KanbanPage from './pages/Kanban'
 import LogomarcaPage from './pages/Logomarca'
 import RelatorioPage from './pages/Relatorio'
+import AdminPage from './pages/Admin'
+import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
   return (
@@ -30,6 +32,14 @@ function App() {
           <Route path="dados" element={<DadosPage />} />
           <Route path="kanban" element={<KanbanPage />} />
           <Route path="relatorio" element={<RelatorioPage />} />
+          <Route
+            path="admin"
+            element={(
+              <ProtectedRoute>
+                <AdminPage />
+              </ProtectedRoute>
+            )}
+          />
         </Route>
       </Routes>
     </BrowserRouter>

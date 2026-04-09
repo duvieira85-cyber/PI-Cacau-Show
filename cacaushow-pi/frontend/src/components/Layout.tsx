@@ -4,18 +4,18 @@ import Sidebar from './Sidebar'
 import './Layout.css'
 
 const PAGE_TITLES: Record<string, string> = {
-  '/':           'Dashboard — Conhecendo o Negócio',
-  '/cronograma': 'Cronograma de Execução',
-  '/swot':       'Análise SWOT',
-  '/bsc':        'Balanced Scorecard (BSC)',
-  '/acoes':      'Plano de Ação — 5W2H / PDCA',
-  '/dados':      'Dados & Análises (Pandas / NumPy)',
-  '/kanban':     'Kanban — Gestão de Tarefas',
-  '/logomarca':  'Análise Semiótica da Logomarca',
-  '/relatorio':  'Relatório Final',
+  '/': 'Dashboard - Conhecendo o Negocio',
+  '/cronograma': 'Cronograma de Execucao',
+  '/swot': 'Analise SWOT',
+  '/bsc': 'Balanced Scorecard (BSC)',
+  '/acoes': 'Plano de Acao - 5W2H / PDCA',
+  '/dados': 'Dados e Analises (Pandas / NumPy)',
+  '/kanban': 'Kanban - Gestao de Tarefas',
+  '/logomarca': 'Analise Semiotica da Logomarca',
+  '/relatorio': 'Relatorio Final',
+  '/admin': 'Painel Administrativo',
 }
 
-// Semana atual do projeto — ajuste conforme o semestre real
 const SEMANA_ATUAL = 7
 const TOTAL_SEMANAS = 15
 
@@ -39,12 +39,8 @@ export default function Layout() {
         <header className="topbar">
           <h1 className="topbar-title">{title}</h1>
           <div className="topbar-right">
-            <span className="topbar-badge topbar-badge--maroon">
-              PI I · CDN · Fatec Votorantim
-            </span>
-            <span className="topbar-badge topbar-badge--gold">
-              Semana {SEMANA_ATUAL}/{TOTAL_SEMANAS}
-            </span>
+            <span className="topbar-badge topbar-badge--maroon">PI I � CDN � Fatec Votorantim</span>
+            <span className="topbar-badge topbar-badge--gold">Semana {SEMANA_ATUAL}/{TOTAL_SEMANAS}</span>
           </div>
         </header>
 

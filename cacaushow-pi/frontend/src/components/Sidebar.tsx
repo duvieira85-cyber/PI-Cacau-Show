@@ -1,36 +1,38 @@
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { logout } from '../services/api'
 import './Sidebar.css'
 
 const NAV = [
   {
-    section: 'Visão Geral',
+    section: 'Visao Geral',
     items: [
-      { to: '/',          label: 'Dashboard',    icon: '⊞' },
-      { to: '/relatorio', label: 'Relatório',     icon: '📄' },
+      { to: '/', label: 'Dashboard', icon: '*' },
+      { to: '/relatorio', label: 'Relatorio', icon: '*' },
     ],
   },
   {
-    section: 'Análises',
+    section: 'Analises',
     items: [
-      { to: '/cronograma', label: 'Cronograma',  icon: '🗓' },
-      { to: '/swot',       label: 'SWOT',         icon: '📊' },
-      { to: '/bsc',        label: 'BSC',           icon: '⊠' },
-      { to: '/acoes',      label: '5W2H / PDCA',  icon: '✅' },
-      { to: '/logomarca',  label: 'Semiótica',    icon: '🎨' },
+      { to: '/cronograma', label: 'Cronograma', icon: '*' },
+      { to: '/swot', label: 'SWOT', icon: '*' },
+      { to: '/bsc', label: 'BSC', icon: '*' },
+      { to: '/acoes', label: '5W2H / PDCA', icon: '*' },
+      { to: '/logomarca', label: 'Semi\u00f3tica', icon: '*' },
     ],
   },
   {
     section: 'Ferramentas',
     items: [
-      { to: '/dados',  label: 'Dados (Pandas)',  icon: '📈' },
-      { to: '/kanban', label: 'Kanban',           icon: '🗂' },
+      { to: '/dados', label: 'Dados (Pandas)', icon: '*' },
+      { to: '/kanban', label: 'Kanban', icon: '*' },
     ],
   },
   {
-    section: 'Administração',
+    section: 'Administracao',
     items: [
-      { to: '/users', label: 'Usuários', icon: '👥' },
-      { to: '/register', label: 'Cadastrar Usuário', icon: '👤' },
+      { to: '/admin', label: 'Painel Admin', icon: '*' },
+      { to: '/users', label: 'Usuarios', icon: '*' },
+      { to: '/register', label: 'Cadastrar Usuario', icon: '*' },
     ],
   },
 ]
@@ -68,14 +70,11 @@ function getLoggedUser() {
 }
 
 export default function Sidebar() {
-  const { pathname } = useLocation()
   const navigate = useNavigate()
   const loggedUser = getLoggedUser()
 
   function handleLogout() {
-    localStorage.removeItem('access_token')
-    localStorage.removeItem('refresh_token')
-    localStorage.removeItem('username')
+    logout()
     navigate('/login')
   }
 
@@ -98,11 +97,11 @@ export default function Sidebar() {
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
-                className={({ isActive }) =>
-                  `nav-item ${isActive ? 'nav-item--active' : ''}`
-                }
+                className={({ isActive }) => `nav-item ${isActive ? 'nav-item--active' : ''}`}
               >
-                <span className="nav-icon" aria-hidden="true">{item.icon}</span>
+                <span className="nav-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
                 {item.label}
               </NavLink>
             ))}
@@ -113,7 +112,7 @@ export default function Sidebar() {
       <div className="sidebar-footer">
         <div className="user-avatar">{loggedUser?.initials ?? 'US'}</div>
         <div className="user-info">
-          <span className="user-name">{loggedUser?.username ?? 'Usuário'}</span>
+          <span className="user-name">{loggedUser?.username ?? 'Usuario'}</span>
           <span className="user-role">Grupo Cacau Show</span>
         </div>
         <button type="button" className="logout-button" onClick={handleLogout}>

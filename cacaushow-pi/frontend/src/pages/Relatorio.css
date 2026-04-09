@@ -37,6 +37,15 @@
 
 .relat-secao-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .relat-palavras { font-size: 10px; color: var(--cs-gray-text); font-family: var(--font-sans); }
+.relat-palavras-input {
+  width: 70px;
+  border: 1px solid var(--cs-gray-mid);
+  border-radius: 8px;
+  padding: 4px 6px;
+  font-size: 11px;
+  color: var(--cs-dark);
+  background: #fff;
+}
 
 /* Checklist */
 .abnt-list { display: flex; flex-direction: column; gap: 6px; }
@@ -51,6 +60,17 @@
   border-bottom: 1px solid var(--cs-gray-mid);
 }
 .abnt-item:last-child { border-bottom: none; }
+.abnt-check-wrap { display: flex; align-items: center; }
+.abnt-check-wrap input { margin-top: 1px; }
+.abnt-text-input {
+  flex: 1;
+  border: 1px solid var(--cs-gray-mid);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--cs-dark);
+  font-size: 12px;
+  padding: 6px 8px;
+}
 
 .abnt-icon { font-size: 12px; font-weight: 700; flex-shrink: 0; width: 16px; text-align: center; margin-top: 1px; }
 .abnt-item--ok   .abnt-icon { color: var(--cs-success); }

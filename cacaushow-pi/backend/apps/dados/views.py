@@ -3,7 +3,9 @@ import pandas as pd
 import numpy as np
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework import permissions
+from rest_framework import permissions, viewsets
+from .models import DadoFinanceiro
+from .serializers import DadoFinanceiroSerializer
 
 
 # ---------------------------------------------------------------------------
@@ -137,3 +139,9 @@ class ResumoProjetoView(APIView):
                 ).count(),
             }
         )
+
+
+class DadoFinanceiroViewSet(viewsets.ModelViewSet):
+    queryset = DadoFinanceiro.objects.all().order_by("ano")
+    serializer_class = DadoFinanceiroSerializer
+    permission_classes = [permissions.IsAuthenticated]

@@ -53,6 +53,15 @@
 
 .etapa-item--todo .etapa-nome { color: var(--cs-gray-text); }
 .etapa-item--active .etapa-nome { font-weight: 600; }
+.etapa-actions { display: flex; align-items: center; gap: 8px; }
+.etapa-select {
+  border: 1px solid var(--cs-gray-mid);
+  background: #fff;
+  color: var(--cs-dark);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
 
 /* ── SWOT grid ──────────────────────────────────────────────────────────── */
 .swot-grid {
@@ -106,10 +115,55 @@
   margin-bottom: 10px;
 }
 
+.membro-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.membro-input {
+  width: 100%;
+  border: 1px solid var(--cs-gray-mid);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  background: #fff;
+  font-size: 12px;
+  color: var(--cs-dark);
+}
+
+.membro-input:focus {
+  outline: none;
+  border-color: var(--cs-gold);
+  box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.15);
+}
+
+.membro-add {
+  border: 1px solid var(--cs-maroon);
+  border-radius: var(--radius-md);
+  background: var(--cs-maroon);
+  color: #fff;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.membro-add:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 .membros-list {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+.membros-empty {
+  font-size: 12px;
+  color: var(--cs-gray-text);
+  padding: 8px 0;
 }
 
 .membro-row {

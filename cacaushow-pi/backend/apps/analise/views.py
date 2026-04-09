@@ -1,10 +1,11 @@
 from rest_framework import viewsets, permissions
-from .models import ItemSWOT, ObjetivoSMART, PlanoAcao5W2H, AnaliseLogomarca
+from .models import ItemSWOT, ObjetivoSMART, PlanoAcao5W2H, AnaliseLogomarca, SWOT
 from .serializers import (
     ItemSWOTSerializer,
     ObjetivoSMARTSerializer,
     PlanoAcao5W2HSerializer,
     AnaliseLogomarcaSerializer,
+    SWOTSerializer,
 )
 
 
@@ -43,4 +44,10 @@ class PlanoAcao5W2HViewSet(viewsets.ModelViewSet):
 class AnaliseLogomarcaViewSet(viewsets.ModelViewSet):
     queryset = AnaliseLogomarca.objects.all()
     serializer_class = AnaliseLogomarcaSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+
+class SWOTViewSet(viewsets.ModelViewSet):
+    queryset = SWOT.objects.all()
+    serializer_class = SWOTSerializer
     permission_classes = [permissions.IsAuthenticated]

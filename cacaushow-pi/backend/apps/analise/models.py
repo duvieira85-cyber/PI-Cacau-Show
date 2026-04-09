@@ -101,3 +101,24 @@ class AnaliseLogomarca(models.Model):
         verbose_name = "Análise de Logomarca"
         verbose_name_plural = "Análises de Logomarca"
         ordering = ["ordem"]
+
+
+class SWOT(models.Model):
+    TIPO_CHOICES = [
+        ("F", "Forca"),
+        ("W", "Fraqueza"),
+        ("O", "Oportunidade"),
+        ("T", "Ameaca"),
+    ]
+
+    tipo = models.CharField(max_length=1, choices=TIPO_CHOICES)
+    titulo = models.CharField(max_length=160)
+    descricao = models.TextField(blank=True)
+
+    class Meta:
+        verbose_name = "SWOT"
+        verbose_name_plural = "SWOT"
+        ordering = ["tipo", "titulo"]
+
+    def __str__(self):
+        return f"[{self.tipo}] {self.titulo}"
