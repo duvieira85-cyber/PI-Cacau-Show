@@ -1,0 +1,181 @@
+.login-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Painel esquerdo — identidade Cacau Show */
+.login-left {
+  flex: 1;
+  background: var(--cs-maroon-dark);
+  padding: 60px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Padrão de fundo sutil */
+.login-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-logo {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--cs-gold);
+  background: var(--cs-maroon);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+  color: var(--cs-gold);
+  font-family: var(--font-serif);
+  flex-shrink: 0;
+}
+
+.login-brand-name { font-size: 15px; font-weight: 700; color: var(--cs-white); font-family: var(--font-serif); }
+.login-brand-sub  { font-size: 11px; color: rgba(201,168,76,0.7); margin-top: 2px; font-family: var(--font-sans); }
+
+.login-headline {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--cs-white);
+  line-height: 1.15;
+}
+
+.login-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  max-width: 360px;
+}
+
+.login-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.login-pill {
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--cs-gold);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-family: var(--font-sans);
+  letter-spacing: 0.5px;
+}
+
+/* Painel direito — formulário */
+.login-right {
+  width: 440px;
+  background: var(--cs-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-form-title {
+  font-size: 1.5rem;
+  color: var(--cs-maroon-dark);
+  margin-bottom: 0;
+}
+
+.login-form-sub {
+  font-size: 13px;
+  color: var(--cs-gray-text);
+  margin-top: -12px;
+}
+
+.login-erro {
+  background: rgba(163,45,45,0.08);
+  border: 1px solid rgba(163,45,45,0.25);
+  color: var(--cs-danger);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cs-maroon-dark);
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.login-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.login-hint {
+  font-size: 11px;
+  color: var(--cs-gray-text);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.login-link {
+  border: none;
+  background: transparent;
+  color: var(--cs-maroon);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.login-link:hover {
+  color: var(--cs-gold);
+}
+
+.login-hint code {
+  background: var(--cs-gray-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  color: var(--cs-maroon);
+}
+
+@media (max-width: 768px) {
+  .login-shell  { flex-direction: column; }
+  .login-left   { padding: 40px 28px; gap: 20px; }
+  .login-headline { font-size: 2rem; }
+  .login-right  { width: 100%; padding: 32px 24px; }
+}

@@ -1,0 +1,174 @@
+.dash-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.dash-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Lista de etapas ────────────────────────────────────────────────────── */
+.etapas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.etapa-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: background 0.15s;
+}
+
+.etapa-item--done   { background: rgba(107, 26, 43, 0.04); }
+.etapa-item--active { background: rgba(201, 168, 76, 0.1); border-color: rgba(201, 168, 76, 0.35); }
+.etapa-item--todo   { background: var(--cs-gray-light); }
+
+.etapa-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  font-family: var(--font-sans);
+  flex-shrink: 0;
+}
+.etapa-num--done   { background: var(--cs-maroon);    color: var(--cs-white); }
+.etapa-num--active { background: var(--cs-gold);       color: var(--cs-maroon-dark); }
+.etapa-num--todo   { background: var(--cs-gray-mid);   color: var(--cs-gray-text); }
+
+.etapa-nome {
+  flex: 1;
+  font-size: 12.5px;
+  font-family: var(--font-sans);
+  color: var(--cs-dark);
+}
+
+.etapa-item--todo .etapa-nome { color: var(--cs-gray-text); }
+.etapa-item--active .etapa-nome { font-weight: 600; }
+
+/* ── SWOT grid ──────────────────────────────────────────────────────────── */
+.swot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.swot-cell {
+  border-radius: var(--radius-md);
+  padding: 10px;
+}
+
+.swot-cell--F { background: rgba(107, 26, 43, 0.07); border: 1px solid rgba(107, 26, 43, 0.18); }
+.swot-cell--W { background: rgba(133, 79, 11, 0.07); border: 1px solid rgba(133, 79, 11, 0.18); }
+.swot-cell--O { background: rgba(59, 109, 17, 0.07); border: 1px solid rgba(59, 109, 17, 0.18); }
+.swot-cell--T { background: rgba(163, 45, 45, 0.07); border: 1px solid rgba(163, 45, 45, 0.18); }
+
+.swot-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  font-family: var(--font-sans);
+}
+.swot-cell--F .swot-label { color: var(--cs-maroon); }
+.swot-cell--W .swot-label { color: #854F0B; }
+.swot-cell--O .swot-label { color: #3B6D11; }
+.swot-cell--T .swot-label { color: #A32D2D; }
+
+.swot-item {
+  font-size: 10px;
+  font-family: var(--font-sans);
+  color: var(--cs-dark);
+  padding: 2px 0;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+/* ── Membros ────────────────────────────────────────────────────────────── */
+.membros-hint {
+  color: var(--cs-gray-text);
+  font-size: 11px;
+  margin: 0 0 8px;
+}
+
+.membros-error {
+  color: var(--cs-maroon);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.membros-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.membro-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--cs-gray-mid);
+}
+.membro-row:last-child { border-bottom: none; }
+
+.membro-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(107, 26, 43, 0.1);
+  color: var(--cs-maroon);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  flex-shrink: 0;
+}
+
+.membro-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.membro-nome  { font-size: 12px; font-weight: 600; color: var(--cs-dark); }
+.membro-papel { font-size: 10px; color: var(--cs-gray-text); }
+
+.membro-status {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.membro-status--on  { background: var(--cs-success); }
+.membro-status--off { background: var(--cs-gray-mid); }
+
+.membro-remove {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(163, 45, 45, 0.25);
+  background: rgba(163, 45, 45, 0.08);
+  color: var(--cs-maroon);
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  flex-shrink: 0;
+}
+.membro-remove:hover,
+.membro-remove:focus {
+  background: rgba(163, 45, 45, 0.18);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .dash-row { grid-template-columns: 1fr; }
+}

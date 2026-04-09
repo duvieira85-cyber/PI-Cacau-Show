@@ -1,0 +1,199 @@
+.swot-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.swot-page-title {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.swot-page-sub {
+  font-size: 13px;
+  color: var(--cs-gray-text);
+  max-width: 520px;
+}
+
+.swot-totais {
+  display: flex;
+  gap: 10px;
+}
+
+.swot-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  min-width: 60px;
+}
+
+.swot-total--F { background: rgba(107,26,43,0.08); border: 1px solid rgba(107,26,43,0.2); }
+.swot-total--W { background: rgba(133,79,11,0.08);  border: 1px solid rgba(133,79,11,0.2); }
+.swot-total--O { background: rgba(59,109,17,0.08);  border: 1px solid rgba(59,109,17,0.2); }
+.swot-total--T { background: rgba(163,45,45,0.08);  border: 1px solid rgba(163,45,45,0.2); }
+
+.swot-total-num   { font-size: 22px; font-weight: 700; font-family: var(--font-serif); color: var(--cs-dark); }
+.swot-total-label { font-size: 10px; font-family: var(--font-sans); color: var(--cs-gray-text); margin-top: 2px; }
+
+/* Quadrantes */
+.swot-quadrants {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.swot-quadrant {
+  background: var(--cs-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--cs-gray-mid);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swot-quadrant--F { border-top: 3px solid var(--cs-maroon); }
+.swot-quadrant--W { border-top: 3px solid #C9A84C; }
+.swot-quadrant--O { border-top: 3px solid #3B6D11; }
+.swot-quadrant--T { border-top: 3px solid #A32D2D; }
+
+.swot-quadrant-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.swot-quadrant-letter {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+  font-family: var(--font-serif);
+  flex-shrink: 0;
+}
+
+.swot-quadrant--F .swot-quadrant-letter { background: rgba(107,26,43,0.1); color: var(--cs-maroon); }
+.swot-quadrant--W .swot-quadrant-letter { background: rgba(201,168,76,0.15); color: #854F0B; }
+.swot-quadrant--O .swot-quadrant-letter { background: rgba(59,109,17,0.1);  color: #3B6D11; }
+.swot-quadrant--T .swot-quadrant-letter { background: rgba(163,45,45,0.1);  color: #A32D2D; }
+
+.swot-quadrant-title { font-size: 14px; font-weight: 700; color: var(--cs-dark); font-family: var(--font-sans); }
+.swot-quadrant-desc  { font-size: 11px; color: var(--cs-gray-text); margin-top: 2px; }
+
+.swot-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.swot-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--cs-gray-light);
+  font-size: 12px;
+  font-family: var(--font-sans);
+  color: var(--cs-dark);
+  line-height: 1.4;
+}
+
+.swot-list-item::before {
+  content: '•';
+  color: var(--cs-gold);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.swot-item-text { flex: 1; }
+
+.swot-item-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.swot-list-item:hover .swot-item-actions { opacity: 1; }
+
+.swot-btn-edit, .swot-btn-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+}
+.swot-btn-edit:hover   { background: rgba(107,26,43,0.1); }
+.swot-btn-remove:hover { background: rgba(163,45,45,0.1); color: var(--cs-danger); }
+
+.swot-edit-row {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  align-items: center;
+}
+.swot-edit-row input { flex: 1; font-size: 12px; padding: 4px 8px; }
+
+.swot-add-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.swot-add-row input { flex: 1; font-size: 12px; }
+.swot-add-row .btn  { white-space: nowrap; font-size: 12px; padding: 7px 12px; }
+
+/* Estratégias */
+.estrategias-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.estrategia-card {
+  border-radius: var(--radius-md);
+  padding: 14px;
+  border: 1px solid transparent;
+}
+
+.estrategia-fo { background: rgba(107,26,43,0.06); border-color: rgba(107,26,43,0.15); }
+.estrategia-st { background: rgba(24,95,165,0.06); border-color: rgba(24,95,165,0.15); }
+.estrategia-wo { background: rgba(59,109,17,0.06); border-color: rgba(59,109,17,0.15); }
+.estrategia-wt { background: rgba(133,79,11,0.06); border-color: rgba(133,79,11,0.15); }
+
+.estrategia-sigla {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: var(--font-sans);
+  color: var(--cs-gray-text);
+  margin-bottom: 2px;
+}
+
+.estrategia-nome {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cs-dark);
+  font-family: var(--font-serif);
+  margin-bottom: 6px;
+}
+
+.estrategia-card p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cs-dark);
+  opacity: 0.85;
+}
+
+@media (max-width: 860px) {
+  .swot-quadrants { grid-template-columns: 1fr; }
+  .estrategias-grid { grid-template-columns: 1fr; }
+}

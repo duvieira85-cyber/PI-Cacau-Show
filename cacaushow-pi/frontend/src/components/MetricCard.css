@@ -1,0 +1,39 @@
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+}
+
+.metric-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.metric-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--cs-maroon-dark);
+  font-family: var(--font-serif);
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--cs-gray-text);
+  font-family: var(--font-sans);
+}
+
+.metric-delta {
+  font-size: 11px;
+  font-family: var(--font-sans);
+  margin-top: 2px;
+}
+
+.metric-delta--ok      { color: var(--cs-success); }
+.metric-delta--warn    { color: var(--cs-warning); }
+.metric-delta--neutral { color: var(--cs-gray-text); }
