@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import Sidebar from './Sidebar'
 import './Layout.css'
 
+
 const PAGE_TITLES: Record<string, string> = {
   '/': 'Dashboard - Conhecendo o Negocio',
   '/cronograma': 'Cronograma de Execucao',
@@ -39,7 +40,7 @@ export default function Layout() {
         <header className="topbar">
           <h1 className="topbar-title">{title}</h1>
           <div className="topbar-right">
-            <span className="topbar-badge topbar-badge--maroon">PI I · CDN · Fatec Votorantim</span>
+            <span className="topbar-badge topbar-badge--maroon">PI CDN Fatec Votorantim</span>
             <span className="topbar-badge topbar-badge--gold">Semana {SEMANA_ATUAL}/{TOTAL_SEMANAS}</span>
           </div>
         </header>

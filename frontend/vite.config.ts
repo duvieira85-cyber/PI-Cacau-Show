@@ -5,8 +5,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    watch: {
+      usePolling: true,
+    },
     proxy: {
-      // Proxia chamadas /api para o Django em dev
       '/api': {
         target: 'http://localhost:8000',
         changeOrigin: true,

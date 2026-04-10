@@ -7,7 +7,7 @@ const NAV = [
     section: 'Visao Geral',
     items: [
       { to: '/', label: 'Dashboard', icon: '*' },
-      { to: '/relatorio', label: 'Relatorio', icon: '*' },
+      { to: '/relatorio', label: 'Relatório', icon: '*' },
     ],
   },
   {
@@ -32,7 +32,7 @@ const NAV = [
     items: [
       { to: '/admin', label: 'Painel Admin', icon: '*' },
       { to: '/users', label: 'Usuarios', icon: '*' },
-      { to: '/register', label: 'Cadastrar Usuario', icon: '*' },
+      { to: '/register', label: 'Cadastrar Usuário', icon: '*' },
     ],
   },
 ]

@@ -11,6 +11,7 @@ import {
   updateDado,
   updateEmpresa,
   updateSwot,
+  projetoAPI,
   type DadoPayload,
   type EmpresaPayload,
   type SwotPayload,
@@ -20,13 +21,18 @@ import './Admin.css'
 type Empresa = EmpresaPayload & { id: number }
 type Dado = DadoPayload & { id: number }
 type SwotItem = SwotPayload & { id: number }
+type EtapaStatus = 'todo' | 'active' | 'done'
+type Etapa = { id?: number; numero: number; nome: string; semana: number; status: EtapaStatus }
+type Membro = { id?: number; iniciais: string; nome: string; papel: string; email?: string; ativo: boolean }
 
-type Tab = 'empresa' | 'dados' | 'swot'
+type Tab = 'empresa' | 'dados' | 'swot' | 'etapas' | 'equipe'
 
 const TABS: Array<{ id: Tab; label: string }> = [
   { id: 'empresa', label: 'Empresa' },
   { id: 'dados', label: 'Dados Financeiros' },
   { id: 'swot', label: 'SWOT' },
+  { id: 'etapas', label: 'Etapas do PI' },
+  { id: 'equipe', label: 'Equipe' },
 ]
 
 const SWOT_LABEL: Record<SwotPayload['tipo'], string> = {
@@ -34,6 +40,12 @@ const SWOT_LABEL: Record<SwotPayload['tipo'], string> = {
   W: 'Fraquezas',
   O: 'Oportunidades',
   T: 'Ameacas',
+}
+
+const STATUS_LABEL: Record<EtapaStatus, string> = {
+  todo: 'A fazer',
+  active: 'Em andamento',
+  done: 'Concluido',
 }
 
 const emptyEmpresa: EmpresaPayload = {
@@ -61,6 +73,7 @@ export default function Admin() {
   const [tab, setTab] = useState<Tab>('empresa')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [success, setSuccess] = useState<string | null>(null)
 
   const [empresaId, setEmpresaId] = useState<number | null>(null)
   const [empresa, setEmpresa] = useState<EmpresaPayload>(emptyEmpresa)
@@ -74,12 +87,25 @@ export default function Admin() {
   const [novoSwot, setNovoSwot] = useState<SwotPayload>(emptySwot)
   const [savingSwot, setSavingSwot] = useState(false)
 
+  const [etapas, setEtapas] = useState<Etapa[]>([])
+  const [membros, setMembros] = useState<Membro[]>([])
+  const [novoMembro, setNovoMembro] = useState({ nome: '', papel: '', email: '' })
+  const [savingMembro, setSavingMembro] = useState(false)
+
+  function showSuccess(msg: string) {
+    setSuccess(msg)
+    setTimeout(() => setSuccess(null), 3000)
+  }
+
   useEffect(() => {
     async function loadAll() {
       setLoading(true)
       setError(null)
       try {
-        const [empresaRes, dadosRes, swotRes] = await Promise.all([getEmpresa(), getDados(), getSwot()])
+        const [empresaRes, dadosRes, swotRes, etapasRes, membrosRes] = await Promise.all([
+          getEmpresa(), getDados(), getSwot(),
+          projetoAPI.etapas(), projetoAPI.membros(),
+        ])
 
         const empresaRows: Empresa[] = empresaRes.data || []
         if (empresaRows.length > 0) {
@@ -98,6 +124,8 @@ export default function Admin() {
 
         setDados((dadosRes.data || []).map((d: Dado) => ({ ...d, ano: Number(d.ano), faturamento: Number(d.faturamento) })))
         setSwot(swotRes.data || [])
+        setEtapas(etapasRes.data || [])
+        setMembros(membrosRes.data || [])
       } catch {
         setError('Falha ao carregar dados do painel administrativo.')
       } finally {
@@ -128,6 +156,7 @@ export default function Admin() {
         const { data } = await createEmpresa(empresa)
         setEmpresaId(data.id)
       }
+      showSuccess('Dados da empresa salvos com sucesso.')
     } catch {
       setError('Nao foi possivel salvar os dados da empresa.')
     } finally {
@@ -142,6 +171,7 @@ export default function Admin() {
       const { data } = await createDado(novoDado)
       setDados((prev) => [...prev, { ...data, ano: Number(data.ano), faturamento: Number(data.faturamento) }])
       setNovoDado(emptyDado)
+      showSuccess('Dado financeiro adicionado.')
     } catch {
       setError('Nao foi possivel adicionar o dado financeiro.')
     } finally {
@@ -152,6 +182,7 @@ export default function Admin() {
   async function handleUpdateDado(item: Dado) {
     try {
       await updateDado(item.id, { ano: item.ano, faturamento: item.faturamento })
+      showSuccess('Dado financeiro atualizado.')
     } catch {
       setError('Nao foi possivel atualizar o dado financeiro.')
     }
@@ -161,6 +192,7 @@ export default function Admin() {
     try {
       await deleteDado(id)
       setDados((prev) => prev.filter((d) => d.id !== id))
+      showSuccess('Dado financeiro excluído.')
     } catch {
       setError('Nao foi possivel excluir o dado financeiro.')
     }
@@ -173,6 +205,7 @@ export default function Admin() {
       const { data } = await createSwot(novoSwot)
       setSwot((prev) => [...prev, data])
       setNovoSwot(emptySwot)
+      showSuccess('Item SWOT adicionado.')
     } catch {
       setError('Nao foi possivel criar item SWOT.')
     } finally {
@@ -183,6 +216,7 @@ export default function Admin() {
   async function handleUpdateSwot(item: SwotItem) {
     try {
       await updateSwot(item.id, item)
+      showSuccess('Item SWOT atualizado.')
     } catch {
       setError('Nao foi possivel atualizar item SWOT.')
     }
@@ -192,8 +226,54 @@ export default function Admin() {
     try {
       await deleteSwot(id)
       setSwot((prev) => prev.filter((s) => s.id !== id))
+      showSuccess('Item SWOT excluído.')
     } catch {
       setError('Nao foi possivel excluir item SWOT.')
+    }
+  }
+
+  async function handleUpdateEtapa(etapa: Etapa, status: EtapaStatus) {
+    const prev = etapa.status
+    setEtapas((all) => all.map((e) => (e.numero === etapa.numero ? { ...e, status } : e)))
+    try {
+      if (etapa.id) {
+        await projetoAPI.updateEtapa(etapa.id, { status })
+      } else {
+        const { data } = await projetoAPI.createEtapa({ numero: etapa.numero, nome: etapa.nome, semana: etapa.semana, status })
+        setEtapas((all) => all.map((e) => (e.numero === etapa.numero ? { ...e, id: data.id } : e)))
+      }
+      showSuccess('Status da etapa atualizado.')
+    } catch {
+      setEtapas((all) => all.map((e) => (e.numero === etapa.numero ? { ...e, status: prev } : e)))
+      setError('Nao foi possivel atualizar a etapa.')
+    }
+  }
+
+  async function handleAddMembro() {
+    const nome = novoMembro.nome.trim()
+    const papel = novoMembro.papel.trim()
+    if (!nome || !papel) { setError('Preencha nome e papel.'); return }
+    setSavingMembro(true)
+    try {
+      const iniciais = nome.trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase()
+      const { data } = await projetoAPI.createMembro({ nome, papel, email: novoMembro.email, ativo: true, iniciais })
+      setMembros((prev) => [...prev, data])
+      setNovoMembro({ nome: '', papel: '', email: '' })
+      showSuccess('Integrante adicionado.')
+    } catch {
+      setError('Nao foi possivel adicionar integrante.')
+    } finally {
+      setSavingMembro(false)
+    }
+  }
+
+  async function handleDeleteMembro(id: number) {
+    try {
+      await projetoAPI.deleteMembro(id)
+      setMembros((prev) => prev.filter((m) => m.id !== id))
+      showSuccess('Integrante removido.')
+    } catch {
+      setError('Nao foi possivel remover integrante.')
     }
   }
 
@@ -222,6 +302,7 @@ export default function Admin() {
       </div>
 
       {error && <div className="admin-error">{error}</div>}
+      {success && <div className="admin-success">{success}</div>}
 
       {tab === 'empresa' && (
         <section className="admin-card">
@@ -400,6 +481,98 @@ export default function Admin() {
           </div>
         </section>
       )}
+
+      {tab === 'etapas' && (
+        <section className="admin-card">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Semana</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {etapas.map((etapa) => (
+                <tr key={etapa.numero}>
+                  <td>{etapa.numero}</td>
+                  <td>{etapa.nome}</td>
+                  <td>{etapa.semana}</td>
+                  <td>
+                    <select
+                      className="admin-select"
+                      value={etapa.status}
+                      onChange={(e) => handleUpdateEtapa(etapa, e.target.value as EtapaStatus)}
+                    >
+                      {(Object.keys(STATUS_LABEL) as EtapaStatus[]).map((s) => (
+                        <option key={s} value={s}>{STATUS_LABEL[s]}</option>
+                      ))}
+                    </select>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {etapas.length === 0 && <p className="admin-empty">Nenhuma etapa cadastrada. Acesse o Dashboard para criar.</p>}
+        </section>
+      )}
+
+      {tab === 'equipe' && (
+        <section className="admin-card">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Papel</th>
+                <th>Email</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {membros.map((m) => (
+                <tr key={m.id ?? m.iniciais}>
+                  <td>{m.nome}</td>
+                  <td>{m.papel}</td>
+                  <td>{m.email ?? '—'}</td>
+                  <td>
+                    {m.id && (
+                      <button type="button" className="btn-danger" onClick={() => handleDeleteMembro(m.id as number)}>
+                        Remover
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div className="new-row" style={{ marginTop: '1.5rem' }}>
+            <input
+              placeholder="Nome completo"
+              value={novoMembro.nome}
+              onChange={(e) => setNovoMembro((p) => ({ ...p, nome: e.target.value }))}
+            />
+            <input
+              placeholder="Papel (ex: Dados / Python)"
+              value={novoMembro.papel}
+              onChange={(e) => setNovoMembro((p) => ({ ...p, papel: e.target.value }))}
+            />
+            <input
+              placeholder="Email (opcional)"
+              type="email"
+              value={novoMembro.email}
+              onChange={(e) => setNovoMembro((p) => ({ ...p, email: e.target.value }))}
+            />
+            <button type="button" className="btn-primary" onClick={handleAddMembro} disabled={savingMembro}>
+              {savingMembro ? 'Salvando...' : 'Adicionar'}
+            </button>
+          </div>
+
+          {membros.length === 0 && <p className="admin-empty">Nenhum integrante cadastrado ainda.</p>}
+        </section>
+      )}
     </div>
   )
 }
+

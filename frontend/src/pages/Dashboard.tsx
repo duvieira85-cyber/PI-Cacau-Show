@@ -212,10 +212,10 @@ export default function Dashboard() {
       <ProgressBar label="Progresso Geral do Projeto" value={pct} etapas={etapas} />
 
       <div className="grid-4">
-        <MetricCard icon="?" value={done} label="Etapas concluidas" delta={`de ${etapas.length} semanas`} deltaType="ok" />
-        <MetricCard icon="??" value={12} label="Commits GitHub" delta="3 esta semana" deltaType="ok" />
-        <MetricCard icon="??" value={membros.length} label="Integrantes" delta="todos ativos" deltaType="ok" />
-        <MetricCard icon="?" value={resumo?.tarefas_pendentes ?? 3} label="Tarefas pendentes" delta="prazo: 5 dias" deltaType="warn" />
+        <MetricCard icon="✓" value={done} label="Etapas concluidas" delta={`de ${etapas.length} semanas`} deltaType="ok" />
+        <MetricCard icon="⎇" value={12} label="Commits GitHub" delta="3 esta semana" deltaType="ok" />
+        <MetricCard icon="◎" value={membros.length} label="Integrantes" delta="todos ativos" deltaType="ok" />
+        <MetricCard icon="⏱" value={resumo?.tarefas_pendentes ?? 3} label="Tarefas pendentes" delta="prazo: 5 dias" deltaType="warn" />
       </div>
 
       <div className="dash-row">
@@ -225,7 +225,7 @@ export default function Dashboard() {
           <div className="etapas-list">
             {etapas.map((e) => (
               <div key={e.numero} className={`etapa-item etapa-item--${e.status}`}>
-                <div className={`etapa-num etapa-num--${e.status}`}>{e.status === 'done' ? '?' : e.numero}</div>
+                <div className={`etapa-num etapa-num--${e.status}`}>{e.status === 'done' ? '✓' : e.numero}</div>
                 <span className="etapa-nome">{e.nome}</span>
                 <div className="etapa-actions">
                   <span className={`badge badge-${e.status}`}>{STATUS_LABEL[e.status]}</span>

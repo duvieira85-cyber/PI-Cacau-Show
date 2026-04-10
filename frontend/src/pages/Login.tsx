@@ -34,7 +34,7 @@ export default function Login() {
           <div className="login-logo">CS</div>
           <div>
             <div className="login-brand-name">CacauShow PI</div>
-            <div className="login-brand-sub">Projeto Integrador I — CDN</div>
+            <div className="login-brand-sub">PI CDN Fatec Votorantim</div>
           </div>
         </div>
         <h1 className="login-headline">
