@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CacauShow PI — Plataforma do Projeto Integrador I
 
 **Curso:** CST de Ciência de Dados para Negócios — Fatec Votorantim  
@@ -132,3 +133,7 @@ Baseado na **análise semiótica da logomarca** (Floch, 1990):
 - B3 — b3.com.br (empresas listadas)
 - PIVA JUNIOR, D. Curricularização da extensão em CDN, 2025
 - FLOCH, J-M. Sémiotique, marketing et communication. Paris: PUF, 1990
+=======
+# PI-Cacau-Show
+Projeto Integração Cacau Show
+>>>>>>> 49fc7d7bb8530aff83eb7ef1a5263d986ce3cbd2
